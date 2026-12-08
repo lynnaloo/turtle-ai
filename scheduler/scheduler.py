@@ -291,6 +291,10 @@ def push_to_turtlevision(cameras: list) -> None:
     cameras_with_images = []
     for cam in cameras:
         entry = dict(cam)
+        # Never send RTSP URLs (they carry camera credentials and LAN addresses)
+        # or local filesystem paths off this machine.
+        entry.pop("camera_url", None)
+        entry.pop("image_path", None)
         if cam.get("image_path") and not cam.get("error"):
             encoded = _encode_image_for_push(cam["image_path"])
             if encoded:
